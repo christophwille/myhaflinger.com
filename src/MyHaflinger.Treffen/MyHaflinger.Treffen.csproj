@@ -23,9 +23,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<PackageReference Include="sqlite-net-pcl">
-			<Version>1.11.285</Version>
-		</PackageReference>
+		<PackageReference Include="sqlite-net-pcl" />
 	</ItemGroup>
 
 	<ItemGroup>

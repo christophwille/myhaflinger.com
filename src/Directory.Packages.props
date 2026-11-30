@@ -1,0 +1,18 @@
+<Project>
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+  <PropertyGroup>
+    <NetPackageVersion>10.0.15</NetPackageVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageVersion Include="BenchmarkDotNet" Version="0.15.8" />
+    <PackageVersion Include="ClosedXML" Version="0.105.1" />
+    <PackageVersion Include="Handlebars.Net" Version="2.5.0" />
+    <PackageVersion Include="Microsoft.Extensions.Logging.Abstractions" Version="$(NetPackageVersion)" />
+    <PackageVersion Include="Newtonsoft.Json" Version="13.0.4" />
+    <PackageVersion Include="NLog" Version="6.2.2" />
+    <PackageVersion Include="NLog.Web.AspNetCore" Version="6.3.0" />
+    <PackageVersion Include="sqlite-net-pcl" Version="1.11.285" />
+  </ItemGroup>
+</Project>
