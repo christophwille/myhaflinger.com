@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="MyHaflinger.Benchmarks/MyHaflinger.Benchmarks.csproj" />
+  <Project Path="MyHaflinger.Common/MyHaflinger.Common.csproj" />
+  <Project Path="MyHaflinger.Treffen/MyHaflinger.Treffen.csproj" />
+  <Project Path="MyHaflinger.Web/MyHaflinger.Web.csproj" />
+</Solution>
