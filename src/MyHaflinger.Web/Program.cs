@@ -1,12 +1,13 @@
 ﻿using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Mvc;
-using NLog;
-using NLog.Web;
 using MyHaflinger.Common.Services;
 using MyHaflinger.Web.Models;
 using MyHaflinger.Web.Services;
+using NLog;
+using NLog.Web;
 using System.Globalization;
+using System.Threading.RateLimiting;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -25,6 +26,18 @@ builder.Services.Configure<RequestLocalizationOptions>(options =>
 	options.SupportedUICultures = new List<CultureInfo> { new CultureInfo("de") };
 	options.RequestCultureProviders = new List<IRequestCultureProvider>();
 });
+
+builder.Services.AddRateLimiter(o =>
+{
+	o.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+	o.GlobalLimiter = PartitionedRateLimiter.Create<HttpContext, string>(ctx =>
+		HttpMethods.IsPost(ctx.Request.Method)
+			? RateLimitPartition.GetFixedWindowLimiter(
+				ctx.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+				_ => new FixedWindowRateLimiterOptions { PermitLimit = 10, Window = TimeSpan.FromMinutes(1) })
+			: RateLimitPartition.GetNoLimiter(""));
+});
+
 
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
 	.AddCookie(options =>
@@ -77,6 +90,7 @@ app.UseRequestLocalization();
 app.UseStaticFiles();
 
 app.UseRouting();
+app.UseRateLimiter();
 
 app.UseAuthentication();
 app.UseAuthorization();

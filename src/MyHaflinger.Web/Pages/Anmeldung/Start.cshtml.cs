@@ -42,8 +42,10 @@ namespace MyHaflinger.Web.Pages.Anmeldung
 		[Required(ErrorMessage = "Emailadresse muß eingegeben werden")]
 		public string EmailAddress { get; set; }
 
-		public async Task<IActionResult> OnPostAsync([FromServices]ISmtpMailService smtpMailService, [FromServices]ITemplateRenderingService templateRenderer, [FromServices]RegistrationFlowAuditTrailService auditLog)
+		public async Task<IActionResult> OnPostAsync([FromServices] ISmtpMailService smtpMailService, [FromServices] ITemplateRenderingService templateRenderer, [FromServices] RegistrationFlowAuditTrailService auditLog)
 		{
+			if (!_ao.RegistrationOpen) return RedirectToPage("/Index");
+
 			if (!ModelState.IsValid) return Page();
 
 			string guid = Guid.NewGuid().ToString();

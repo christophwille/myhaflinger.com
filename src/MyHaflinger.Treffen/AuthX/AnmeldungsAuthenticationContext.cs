@@ -12,6 +12,7 @@ namespace MyHaflinger.Treffen.AuthX
 	public class AnmeldungsAuthenticationContext
 	{
 		private readonly string _jsonFilePath;
+		private static readonly string DummyHash = PBKDF2.HashPassword("dummy");
 
 		public AnmeldungsAuthenticationContext(string jsonFilePath)
 		{
@@ -32,12 +33,9 @@ namespace MyHaflinger.Treffen.AuthX
 				stream.Close();
 
 				var account = definedAccounts.FirstOrDefault(a => a.Username == username);
-				if (account != null)
-				{
-					if (PBKDF2.ValidatePassword(password, account.Password)) return account;
-				}
+				bool ok = PBKDF2.ValidatePassword(password, account?.Password ?? DummyHash);
+				return ok ? account : null;
 			}
-			return null;
 		}
 
 		// https://docs.microsoft.com/en-us/aspnet/core/security/authentication/cookie?view=aspnetcore-2.1&tabs=aspnetcore2x
